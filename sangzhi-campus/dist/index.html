@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>桑植一中 · 自由漫游</title>
+ <link rel="icon" href="data:,">
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <main id="world" aria-label="桑植一中，自由相机。拖动转向，WASD 移动，Q 降 E 升。"></main>
+ <section id="controls" aria-label="时间与操作" hidden>
+  <div id="keycard" hidden>
+   <div class="keytitle"><strong>自由漫游</strong><button type="button" aria-label="收起按键说明" id="closeKeys">×</button></div>
+   <div class="keygrid">
+    <span>前后左右</span><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
+    <span>上升 / 下降</span><span><kbd>E</kbd><kbd>Q</kbd></span>
+    <span>加速 / 慢移</span><span><kbd>Shift</kbd><kbd>C</kbd></span>
+    <span>回到起点</span><span><kbd>Home</kbd></span>
+    <span>转动视角</span><span>左键拖动 / 方向键</span>
+    <span>平移 / 推拉</span><span>右键拖动 / 滚轮</span>
+    <span>锁定 / 释放鼠标</span><span>双击画面 / <kbd>Esc</kbd></span>
+   </div>
+   <div class="keygrid">
+    <span>播放 / 暂停</span><span><kbd>P</kbd></span>
+    <span>白天 · 黄昏 · 夜晚</span><span><kbd>T</kbd></span>
+    <span>前后调 15 分钟</span><span><kbd>[</kbd><kbd>]</kbd></span>
+    <span>隐藏 / 显示界面</span><span><kbd>I</kbd></span>
+   </div>
+  </div>
+  <div class="clockbar">
+   <button type="button" id="play" aria-pressed="false" aria-label="播放全天">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="start" d="M7 4.9Q7 3.6 8.3 4.4L20 11.2Q21.5 12 20 12.8L8.3 19.6Q7 20.4 7 19.1Z"/><path class="pause" d="M6 5h4.2v14H6zm7.8 0H18v14h-4.2Z"/></svg>
+   </button>
+   <div class="time-now"><time id="digits">15:20</time><span id="period">下午</span></div>
+   <div class="scrub">
+    <input type="range" id="minute" min="0" max="1439" step="1" value="920" aria-label="校园时间" title="拖动选择时间">
+    <div class="ticks"><button type="button" data-minute="390" title="跳到到校时间">06:30 到校</button><button type="button" data-minute="1350" title="跳到离校时间">22:30 离校</button></div>
+   </div>
+   <button type="button" id="speed" aria-label="更改时间倍速">300×</button>
+   <button type="button" id="help" title="移动和镜头按键 (H)" aria-expanded="false" aria-controls="keycard"><kbd>H</kbd> 按键</button>
+  </div>
+ </section>
+ <div id="loader" role="status" aria-label="正在载入"></div>
+ <noscript>请启用 JavaScript 及硬件加速。</noscript>
+ <script>
+ function unavailable(){
+   const ring=document.getElementById('loader');
+   if(ring){ring.hidden=false;ring.className='error';ring.textContent='无法显示校园，请使用启用硬件加速的电脑浏览器，并保留完整的三维校园文件夹。'}
+ }
+ window.addEventListener('error',unavailable);
+ window.addEventListener('unhandledrejection',unavailable);
+ </script>
+<script src="vendor/three.min.js"></script>
+ <script src="roads.js"></script>
+ <script src="schoolday.js"></script>
+ <script src="land.js"></script>
+ <script src="materials/albedo.js"></script>
+ <script src="materials/crest.js"></script>
+ <script src="materials/badge.js"></script>
+ <script src="materials/watch.js"></script>
+ <script src="materials/relief.js" data-desktop></script>
+ <script src="materials/wood.js" data-desktop></script>
+ <script src="materials/sky.js" data-desktop></script>
+ <script src="finish.js"></script>
+ <script src="architecture.js"></script>
+ <script src="dining.js"></script>
+ <script src="west.js"></script>
+ <script src="garden.js"></script>
+ <script src="botany.js"></script>
+ <script src="residential.js"></script>
+ <script src="fittings.js"></script>
+ <script src="parking.js"></script>
+ <script src="valley.js"></script>
+ <script src="water.js"></script>
+ <script src="desks.js"></script>
+ <script src="staff.js"></script>
+ <script src="classrooms.js"></script>
+ <script src="frontage.js"></script>
+ <script src="spaces.js"></script>
+ <script src="lessons.js"></script>
+ <script src="notices.js"></script>
+ <script src="fixtures.js"></script>
+ <script src="dorms.js"></script>
+ <script src="science.js"></script>
+ <script src="gate.js"></script>
+ <script src="sports.js"></script>
+ <script src="meals.js"></script>
+ <script src="faculty.js"></script>
+ <script src="clusters.js" data-desktop></script>
+ <script src="campus.js"></script>
+ <script src="biome.js" data-desktop></script>
+ <script src="skylight.js" data-desktop></script>
+ <script src="surfaces.js" data-desktop></script>
+ <script src="lightfield.js" data-desktop></script>
+ <script src="roomlight.js" data-desktop></script>
+ <script src="atmosphere.js" data-desktop></script>
+ <script src="renderer.js" data-desktop></script>
+ <script src="timebar.js" data-desktop></script>
+ <script src="view.js" data-desktop></script>
+</body>
+</html>

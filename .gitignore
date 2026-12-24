@@ -1,0 +1,33 @@
+# Source, documentation, gallery and distributable assets are versioned.
+# Large Blender binaries and offline archives are attached to GitHub Releases.
+*.blend
+*.blend[0-9]*
+__pycache__/
+*.pyc
+/film/audio/
+/film/output/
+/film/shots/
+/film/temp/
+/film/tools/
+/film/验收数据*.json
+/制作进度.md
+/校园参考资料/
+*.ogg
+*.mp3
+*.m4a
+*.wav
+*.flac
+*.aac
+*.mp4
+*.mov
+*.webm
+*.exe
+*.zip
+*.log
+.env
+.env.*
+*.pem
+*.key
+node_modules/
+.DS_Store
+Thumbs.db
